@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { buscarLocais, listarCategorias, mensagemErro } from '../api/api.js'
 import LocalCard from '../components/LocalCard.jsx'
+import FormEmail from '../components/FormEmail.jsx' 
 
 export default function Busca() {
   const [params, setParams] = useSearchParams()
@@ -52,6 +53,7 @@ export default function Busca() {
 
   return (
     <section>
+      <FormEmail />
       <form className="busca" onSubmit={enviar}>
         <input
           value={texto}
@@ -60,7 +62,6 @@ export default function Busca() {
         />
         <button type="submit" className="botao botao-primario">Buscar</button>
       </form>
-
       <div className="filtros">
         <button
           className={categoria === '' ? 'filtro ativo' : 'filtro'}
@@ -68,6 +69,7 @@ export default function Busca() {
         >
           Todas
         </button>
+        
         {categorias.map((c) => (
           <button
             key={c.codigo}
@@ -76,6 +78,7 @@ export default function Busca() {
           >
             {c.nome}
           </button>
+          
         ))}
       </div>
 
