@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Roteiro, LocalRoteiro
+from .models import Roteiro, LocalRoteiro, EmailMarketing
 
 class LocalRoteiroSerializer(serializers.ModelSerializer):
     class Meta:
@@ -21,3 +21,9 @@ class RoteiroSerializer(serializers.ModelSerializer):
         if inicio and fim and fim < inicio:
             raise serializers.ValidationError("Data final não pode vir antes da data inicial.")
         return data
+
+
+class EmailMarketingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EmailMarketing
+        fields = ['id', 'nome', 'email','ativo'] 

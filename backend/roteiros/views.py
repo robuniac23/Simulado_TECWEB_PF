@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.http import Http404
-from .models import Roteiro, LocalRoteiro
+from .models import Roteiro, LocalRoteiro, EmailMarketing
 from .serializers import *
 from rest_framework import status
 import requests
@@ -194,3 +194,31 @@ def api_categorias(request):
     for codigo in CATEGORIAS:
         categorias.append({"codigo": codigo, "nome": NOMES_CATEGORIAS[codigo]})
     return Response(categorias)
+
+
+@api_view(['POST','GET'])
+def api_emailmarketing(request):
+    if request.method == 'POST':
+        nome = request.data.get('nome')
+        email = request.data.get('email')
+        existente = EmailMarketing.objects.filter(email=email).first()
+        if existente is not None: 
+            existente.ativo = True
+            existente.save()
+            return Response(status=200)
+        
+        EmailMarketing.objects.create(nome=nome, email=email)
+        return Response(status=201) 
+    ativos = EmailMarketing.objects.filter(ativo=True)
+    serializer = EmailMarketingSerializer(ativos, many=True) 
+    return Response(serializer.data) 
+
+
+@api_view(['POST'])
+def api_desativaremail(request, email):
+    cadastro = EmailMarketing.objects.filter(email=email).first() # procura
+    if cadastro is None:
+        return Response(status=404) 
+    cadastro.ativo = False 
+    cadastro.save() 
+    return Response(status=200)

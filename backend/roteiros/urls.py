@@ -9,4 +9,5 @@ urlpatterns = [
     path('locais/', views.api_busca_locais),
     path('locais/<str:place_id>/', views.api_detalhe_local),
     path('categorias/', views.api_categorias),
+    path('emails/<str:email>/',views.api_desativaremail)
 ]

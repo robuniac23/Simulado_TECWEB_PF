@@ -29,3 +29,9 @@ class LocalRoteiro(models.Model):
 
     def __str__(self):
         return self.nome
+
+class EmailMarketing(models.Model):
+    nome = models.CharField(max_length=300)
+    email = models.EmailField()
+    ativo = models.BooleanField(default=True)
+    
